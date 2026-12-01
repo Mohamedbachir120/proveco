@@ -11,6 +11,8 @@ import type { Project } from "../types/project";
 import ProjectCard from "../components/ProjectCard";
 import ContactSection from "../components/ContactSection";
 import heroCoralliumNight from "../assets/hero-corallium-night.webp";
+import heroCoralliumDepth from "../assets/hero-corallium-depth.webp";
+import DepthHero from "../components/DepthHero";
 import aboutProjectImage from "../assets/facade-residence-savoie-hydra-alger.webp";
 import { useInView } from "../hooks/useInView";
 import { useCountUp } from "../hooks/useCountUp";
@@ -158,11 +160,12 @@ function Hero() {
         <motion.img
           src={heroCoralliumNight}
           alt="Résidence Corallium - Vue 3D extérieure"
-          className="w-full h-full object-cover"
-          initial={{ scale: 1.25 }}
-          animate={{ scale: 1.02 }}
-          transition={{ duration: 2.8, ease: EASE, delay: 0.3 }}
+          className="w-full h-full object-cover object-center md:object-[62%_50%]"
+          initial={{ scale: 1.18 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 3.2, ease: EASE }}
         />
+        <DepthHero image={heroCoralliumNight} depth={heroCoralliumDepth} progress={scrollYProgress} />
       </motion.div>
       <div className="absolute inset-0 hero-vignette" />
       <motion.div className="absolute inset-0 bg-brand-green" style={{ opacity: shade }} />
