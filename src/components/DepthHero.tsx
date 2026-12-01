@@ -127,7 +127,7 @@ function loadImage(src: string) {
   });
 }
 
-export default function DepthHero({ image, depth, progress, className = "" }: DepthHeroProps) {
+export default function DepthHero({ image, depth, progress, className = "" }: Readonly<DepthHeroProps>) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const progressRef = useRef(progress);
@@ -146,7 +146,7 @@ export default function DepthHero({ image, depth, progress, className = "" }: De
     let visible = true;
     const cleanups: Array<() => void> = [];
 
-    (async () => {
+    void (async () => {
       let imgs: HTMLImageElement[];
       try {
         imgs = await Promise.all([loadImage(image), loadImage(depth)]);
@@ -258,10 +258,12 @@ export default function DepthHero({ image, depth, progress, className = "" }: De
   }, [image, depth]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={`absolute inset-0 w-full h-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"} ${className}`}
-    />
+    <div aria-hidden="true" className={`absolute inset-0 pointer-events-none ${className}`}>
+      <canvas
+        ref={canvasRef}
+        tabIndex={-1}
+        className={`block w-full h-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+      />
+    </div>
   );
 }
